@@ -1,0 +1,47 @@
+{
+    "model_name": "Diesel Engine Health Classifier",
+    "algorithm": "Support Vector Machine (SVM)",
+    "scikit_learn_version": "1.6.1",
+    "problem_type": "Binary Classification",
+    "feature_names": [
+        "Engine Speed",
+        "Shaft Power",
+        "Fuel Flow",
+        "Charge Air Press.",
+        "Max. In-Cylinder Press. No.1",
+        "No.1 Exh.Gas Temp.",
+        "Exh.Gas Temp. Turbine In",
+        "Cooling Water Temp. Engine Out II",
+        "Fresh Cooling Water Press.",
+        "LO Temp. Engine Out"
+    ],
+    "feature_units": {
+        "Engine Speed": "rpm",
+        "Shaft Power": "kW",
+        "Fuel Flow": "m³/h",
+        "Charge Air Press.": "kgf/cm²",
+        "Max. In-Cylinder Press. No.1": "MPa",
+        "No.1 Exh.Gas Temp.": "°C",
+        "Exh.Gas Temp. Turbine In": "°C",
+        "Cooling Water Temp. Engine Out II": "°C",
+        "Fresh Cooling Water Press.": "V",
+        "LO Temp. Engine Out": "°C"
+    },
+    "class_labels": {
+        "0": "Normal",
+        "1": "Abnormal"
+    },
+    "hyperparameters": {
+        "C": 1.0,
+        "gamma": "scale",
+        "kernel": "rbf"
+    },
+    "preprocessing": "StandardScaler",
+    "number_of_features": 10,
+    "training_observations": 62011,
+    "holdout_observations": 27457,
+    "holdout_balanced_accuracy": 0.554945383273953,
+    "holdout_abnormal_recall": 0.538654207408121,
+    "intended_use": "Academic proof of concept for binary diesel-engine operating-condition classification.",
+    "limitations": "Experimental model with limited classification performance. Not validated for operational equipment-health monitoring or safety decisions."
+}

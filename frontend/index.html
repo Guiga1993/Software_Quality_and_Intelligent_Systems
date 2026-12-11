@@ -1,0 +1,119 @@
+<!-- Declare HTML5 document format for modern browser parsing. -->
+<!doctype html>
+
+<!-- The page language is English for browser and accessibility support. -->
+<html lang="en">
+
+<head>
+  <!-- Use Unicode encoding so units such as m³ and °C display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- Scale the interface to the actual device width on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Text shown in the browser tab. -->
+  <title>Diesel Engine Health Classification MVP</title>
+
+  <!-- Load the reusable visual styles from the frontend folder. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Center and contain the complete application interface. -->
+  <main class="app-shell">
+
+    <!-- Display the project title and a short explanation. -->
+    <header class="page-header">
+      <p class="eyebrow">Academic Proof of Concept</p>
+      <h1>Diesel Engine Health Classification</h1>
+      <p class="description">
+        Enter ten operational measurements to request an experimental binary classification.
+      </p>
+    </header>
+
+    <!-- Show the required visible warning without presenting a diagnosis. -->
+    <aside class="warning" role="alert">
+      <strong>Experimental use only</strong>
+      <p>
+        Experimental Machine Learning prediction. Not validated for operational
+        equipment-health monitoring or safety-critical decisions.
+      </p>
+    </aside>
+
+    <!-- novalidate lets JavaScript provide consistent custom validation messages. -->
+    <form id="prediction-form" novalidate>
+
+      <!-- The grid arranges ten labels and number inputs responsively. -->
+      <div class="field-grid">
+
+        <!-- Each label associates visible text and units with one named input. -->
+        <label class="field" for="engine-speed">
+          <span>Engine Speed <small>rpm</small></span>
+          <input id="engine-speed" name="Engine Speed" type="number" step="any" required>
+        </label>
+
+        <label class="field" for="shaft-power">
+          <span>Shaft Power <small>kW</small></span>
+          <input id="shaft-power" name="Shaft Power" type="number" step="any" required>
+        </label>
+
+        <label class="field" for="fuel-flow">
+          <span>Fuel Flow <small>m³/h</small></span>
+          <input id="fuel-flow" name="Fuel Flow" type="number" step="any" required>
+        </label>
+
+        <label class="field" for="charge-air-pressure">
+          <span>Charge Air Press. <small>kgf/cm²</small></span>
+          <input id="charge-air-pressure" name="Charge Air Press." type="number" step="any" required>
+        </label>
+
+        <label class="field" for="cylinder-pressure">
+          <span>Max. In-Cylinder Press. No.1 <small>MPa</small></span>
+          <input id="cylinder-pressure" name="Max. In-Cylinder Press. No.1" type="number" step="any" required>
+        </label>
+
+        <label class="field" for="exhaust-temperature">
+          <span>No.1 Exh.Gas Temp. <small>°C</small></span>
+          <input id="exhaust-temperature" name="No.1 Exh.Gas Temp." type="number" step="any" required>
+        </label>
+
+        <label class="field" for="turbine-temperature">
+          <span>Exh.Gas Temp. Turbine In <small>°C</small></span>
+          <input id="turbine-temperature" name="Exh.Gas Temp. Turbine In" type="number" step="any" required>
+        </label>
+
+        <label class="field" for="cooling-temperature">
+          <span>Cooling Water Temp. Engine Out II <small>°C</small></span>
+          <input id="cooling-temperature" name="Cooling Water Temp. Engine Out II" type="number" step="any" required>
+        </label>
+
+        <label class="field" for="fresh-water-pressure">
+          <span>Fresh Cooling Water Press. <small>V</small></span>
+          <input id="fresh-water-pressure" name="Fresh Cooling Water Press." type="number" step="any" required>
+        </label>
+
+        <label class="field" for="lo-temperature">
+          <span>LO Temp. Engine Out <small>°C</small></span>
+          <input id="lo-temperature" name="LO Temp. Engine Out" type="number" step="any" required>
+        </label>
+      </div>
+
+      <!-- JavaScript displays validation and API errors in this alert area. -->
+      <p id="form-error" class="message error-message" role="alert" hidden></p>
+
+      <!-- Submitting this button sends the ten values to the backend API. -->
+      <button id="predict-button" type="submit">Predict</button>
+    </form>
+
+    <!-- This card appears only after a successful API prediction. -->
+    <section id="result-card" class="result-card" aria-live="polite" hidden>
+      <p>Predicted classification</p>
+      <h2 id="prediction-result">—</h2>
+    </section>
+  </main>
+
+  <!-- Load JavaScript after page elements exist so document lookup can succeed. -->
+  <script src="app.js"></script>
+</body>
+
+</html>

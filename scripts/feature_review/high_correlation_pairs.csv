@@ -1,0 +1,122 @@
+Feature_1,Feature_2,Correlation,Absolute_Correlation
+Fuel Flow,Total Input Energy,1,1
+Exh.Gas Vol. Flow (From Engine Speed),Exh. Gas Mass Flow,1,1
+Water Brake Weight,Shaft Torque,1,1
+Water Brake Weight,Shaft Power,0.999039585,0.999039585
+Shaft Torque,Shaft Power,0.999039585,0.999039585
+Charge Air Press.,Exh. Gas Mass Flow,0.998668536,0.998668536
+Charge Air Press.,Exh.Gas Vol. Flow (From Engine Speed),0.998668536,0.998668536
+No.2 Exh.Gas Temp.,Exh.Gas Temp. Turbine In,0.998323725,0.998323725
+Exh. Gas Mass Flow,Exh.Gas Total Power,0.997851214,0.997851214
+Exh.Gas Vol. Flow (From Engine Speed),Exh.Gas Total Power,0.997851214,0.997851214
+Charge Air Press.,Exh.Gas Total Power,0.997358463,0.997358463
+Shaft Power,Exh.Gas Vol. Flow (From Engine Speed),0.996918024,0.996918024
+Shaft Power,Exh. Gas Mass Flow,0.996918024,0.996918024
+Total Indicated work,Total Effective Work,0.996492718,0.996492718
+Shaft Power,Exh.Gas Total Power,0.994711724,0.994711724
+Water Brake Weight,Exh.Gas Vol. Flow (From Engine Speed),0.994085543,0.994085543
+Water Brake Weight,Exh. Gas Mass Flow,0.994085543,0.994085543
+Shaft Torque,Exh.Gas Vol. Flow (From Engine Speed),0.994085542,0.994085542
+Shaft Torque,Exh. Gas Mass Flow,0.994085542,0.994085542
+Charge Air Press.,Shaft Power,0.993264838,0.993264838
+Water Brake Weight,Exh.Gas Total Power,0.992649847,0.992649847
+Shaft Torque,Exh.Gas Total Power,0.992649847,0.992649847
+Engine Speed,Shaft Power,0.992528661,0.992528661
+Indicated Work No.2,Effective Work No.2,0.992019087,0.992019087
+Engine Speed,Shaft Torque,0.991534847,0.991534847
+Engine Speed,Water Brake Weight,0.991534847,0.991534847
+Charge Air IC Air Temp. In,Exh.Gas Total Power,0.991510787,0.991510787
+Indicated Work No.3,Effective Work No.3,0.991421678,0.991421678
+Charge Air Press.,Water Brake Weight,0.991056084,0.991056084
+Charge Air Press.,Shaft Torque,0.991056084,0.991056084
+Charge Air Press.,Charge Air IC Air Temp. In,0.990583751,0.990583751
+Indicated Work No.1,Effective Work No.1,0.988855177,0.988855177
+Charge Air IC Air Temp. In,Exh. Gas Mass Flow,0.987593,0.987593
+Charge Air IC Air Temp. In,Exh.Gas Vol. Flow (From Engine Speed),0.987593,0.987593
+Engine Speed,Exh.Gas Vol. Flow (From Engine Speed),0.986943386,0.986943386
+Engine Speed,Exh. Gas Mass Flow,0.986943386,0.986943386
+Total Effective Work,Shaft Power,0.985918624,0.985918624
+Water Brake Weight,Total Effective Work,0.984405708,0.984405708
+Total Effective Work,Shaft Torque,0.984405708,0.984405708
+Engine Speed,Exh.Gas Total Power,0.984327394,0.984327394
+Total Effective Work,Exh.Gas Vol. Flow (From Engine Speed),0.983696178,0.983696178
+Total Effective Work,Exh. Gas Mass Flow,0.983696178,0.983696178
+Total Effective Work,Exh.Gas Total Power,0.980683954,0.980683954
+Charge Air IC Air Temp. In,Shaft Power,0.980282066,0.980282066
+Charge Air Press.,Total Effective Work,0.980241845,0.980241845
+No.2 Exh.Gas Temp.,Loss with cooling water,0.979272105,0.979272105
+Water Brake Weight,Charge Air IC Air Temp. In,0.979226637,0.979226637
+Charge Air IC Air Temp. In,Shaft Torque,0.979226637,0.979226637
+Engine Speed,Charge Air Press.,0.979123895,0.979123895
+Engine Speed,Total Effective Work,0.977587901,0.977587901
+Exh.Gas Temp. Turbine In,Loss with cooling water,0.977190939,0.977190939
+No.2 Exh.Gas Temp.,Exh.Gas Total Power,0.973573068,0.973573068
+Effective Work No.2,Total Effective Work,0.97252244,0.97252244
+No.2 Exh.Gas Temp.,Charge Air IC Air Temp. In,0.971050725,0.971050725
+Water Brake Weight,Total Indicated work,0.970567207,0.970567207
+Total Indicated work,Shaft Torque,0.970567207,0.970567207
+Total Indicated work,Shaft Power,0.970509633,0.970509633
+Exh.Gas Total Power,Exh.Gas Power,0.969452791,0.969452791
+Total Indicated work,Effective Work No.2,0.969434507,0.969434507
+Engine Speed,Charge Air IC Air Temp. In,0.968236966,0.968236966
+Engine Speed,No.2 Exh.Gas Temp.,0.968230741,0.968230741
+Water Brake Weight,No.2 Exh.Gas Temp.,0.967839477,0.967839477
+No.2 Exh.Gas Temp.,Shaft Torque,0.967839476,0.967839476
+Loss with cooling water,Exh.Gas Total Power,0.967831909,0.967831909
+Exh.Gas Vol. Flow (From Engine Speed),Exh.Gas Power,0.967074392,0.967074392
+Exh. Gas Mass Flow,Exh.Gas Power,0.967074392,0.967074392
+Total Indicated work,Exh.Gas Vol. Flow (From Engine Speed),0.966967125,0.966967125
+Total Indicated work,Exh. Gas Mass Flow,0.966967125,0.966967125
+Exh.Gas Temp. Turbine In,Exh.Gas Total Power,0.966650451,0.966650451
+Engine Speed,Exh.Gas Temp. Turbine In,0.966532405,0.966532405
+Water Brake Weight,Loss with cooling water,0.966156814,0.966156814
+Shaft Torque,Loss with cooling water,0.966156814,0.966156814
+Charge Air Press.,Exh.Gas Power,0.965752344,0.965752344
+Charge Air IC Air Temp. In,Total Effective Work,0.965481275,0.965481275
+Shaft Power,Exh.Gas Power,0.965314129,0.965314129
+Total Indicated work,Effective Work No.1,0.96469557,0.96469557
+Effective Work No.1,Total Effective Work,0.964661776,0.964661776
+Fuel Temp.,Fuel Oil Temp. Flow meter In,0.96435112,0.96435112
+Charge Air Press.,Total Indicated work,0.964316267,0.964316267
+Total Indicated work,Exh.Gas Total Power,0.964303134,0.964303134
+No.2 Exh.Gas Temp.,Shaft Power,0.964187177,0.964187177
+Shaft Power,Loss with cooling water,0.964102903,0.964102903
+Water Brake Weight,Exh.Gas Power,0.963531817,0.963531817
+Shaft Torque,Exh.Gas Power,0.963531816,0.963531816
+Water Brake Weight,Exh.Gas Temp. Turbine In,0.963409181,0.963409181
+Exh.Gas Temp. Turbine In,Shaft Torque,0.963409181,0.963409181
+Effective Work No.3,Total Effective Work,0.963002999,0.963002999
+Engine Speed,Loss with cooling water,0.962579848,0.962579848
+Exh.Gas Temp. Turbine In,Charge Air IC Air Temp. In,0.962222472,0.962222472
+Water Brake Weight,Effective Work No.3,0.962190305,0.962190305
+Effective Work No.3,Shaft Torque,0.962190305,0.962190305
+Effective Work No.3,Shaft Power,0.962095854,0.962095854
+Engine Speed,Total Indicated work,0.96143486,0.96143486
+No.2 Exh.Gas Temp.,Exh. Gas Mass Flow,0.961204833,0.961204833
+No.2 Exh.Gas Temp.,Exh.Gas Vol. Flow (From Engine Speed),0.961204833,0.961204833
+Charge Air IC Air Temp. In,Exh.Gas Power,0.960250749,0.960250749
+Charge Air Press.,No.2 Exh.Gas Temp.,0.95977997,0.95977997
+Exh.Gas Temp. Turbine In,Shaft Power,0.958962878,0.958962878
+Charge Air IC Air Temp. In,Loss with cooling water,0.958927471,0.958927471
+Loss with cooling water,Exh. Gas Mass Flow,0.957941692,0.957941692
+Loss with cooling water,Exh.Gas Vol. Flow (From Engine Speed),0.957941692,0.957941692
+Effective Work No.2,Exh. Gas Mass Flow,0.957005422,0.957005422
+Effective Work No.2,Exh.Gas Vol. Flow (From Engine Speed),0.957005422,0.957005422
+Engine Speed,Exh.Gas Power,0.956991666,0.956991666
+Effective Work No.2,Shaft Power,0.956586009,0.956586009
+Total Indicated work,Effective Work No.3,0.955792946,0.955792946
+Charge Air Press.,Loss with cooling water,0.95450433,0.95450433
+Charge Air Press.,Effective Work No.2,0.954347844,0.954347844
+Water Brake Weight,Effective Work No.2,0.95421743,0.95421743
+Effective Work No.2,Shaft Torque,0.954217429,0.954217429
+Effective Work No.2,Exh.Gas Total Power,0.954014857,0.954014857
+Exh.Gas Temp. Turbine In,Exh. Gas Mass Flow,0.953400151,0.953400151
+Exh.Gas Temp. Turbine In,Exh.Gas Vol. Flow (From Engine Speed),0.953400151,0.953400151
+No.1 Exh.Gas Temp.,No.2 Exh.Gas Temp.,0.953327803,0.953327803
+Fuel Temp.,Engine Cooling water flow,0.952839725,0.952839725
+Engine Speed,Max. In-Cylinder Press. No.2,0.952445739,0.952445739
+Effective Work No.3,Exh.Gas Vol. Flow (From Engine Speed),0.951806775,0.951806775
+Effective Work No.3,Exh. Gas Mass Flow,0.951806775,0.951806775
+Total Effective Work,Exh.Gas Power,0.951452397,0.951452397
+Charge Air Press.,Exh.Gas Temp. Turbine In,0.950611977,0.950611977
+Indicated Efficiency,Effective Efficiency,0.950523293,0.950523293

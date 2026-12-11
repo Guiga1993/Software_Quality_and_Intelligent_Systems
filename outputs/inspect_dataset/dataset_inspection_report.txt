@@ -1,0 +1,305 @@
+============================================================
+MARINE ENGINE FAULT DATASET - INITIAL INSPECTION
+============================================================
+
+Number of scenario files found: 15
+
+------------------------------------------------------------
+FILE: AC_Fouling_40_Load.csv
+------------------------------------------------------------
+Rows:    4678
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    1218
+1    3460
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: AC_Fouling_60_Load.csv
+------------------------------------------------------------
+Rows:    6698
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    2057
+1    4641
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: AC_Fouling_75_Load.csv
+------------------------------------------------------------
+Rows:    6354
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    1665
+1    4689
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: AC_Fouling_85_Load.csv
+------------------------------------------------------------
+Rows:    5801
+Columns: 73
+
+Missing values:
+                        Missing Values  Missing (%)
+Compressor Filter Loss            5801        100.0
+Turbine Back Pressure             5801        100.0
+
+Anomaly State distribution:
+Anomaly State
+0    1091
+1    4710
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: AF_Clogging_40_Load.csv
+------------------------------------------------------------
+Rows:    4820
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    1690
+1    3130
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: AF_Clogging_60_Load.csv
+------------------------------------------------------------
+Rows:    6819
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    2095
+1    4724
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: AF_Clogging_75_Load.csv
+------------------------------------------------------------
+Rows:    5918
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    2368
+1    3550
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: AF_Clogging_85_Load.csv
+------------------------------------------------------------
+Rows:    6398
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    2728
+1    3670
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: Clogged_Injector_Nozzle1_40_60_85_Load.csv
+------------------------------------------------------------
+Rows:    6492
+Columns: 73
+
+Missing values:
+                        Missing Values  Missing (%)
+Compressor Filter Loss            6492        100.0
+Turbine Back Pressure             6492        100.0
+
+Anomaly State distribution:
+Anomaly State
+1    6492
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: Clogged_Injector_Nozzle2_LoadProgram.csv
+------------------------------------------------------------
+Rows:    6791
+Columns: 73
+
+Missing values:
+                        Missing Values  Missing (%)
+Compressor Filter Loss            6791        100.0
+Turbine Back Pressure             6791        100.0
+
+Anomaly State distribution:
+Anomaly State
+1    6791
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: CW_Pump_Cavitation_60_Load.csv
+------------------------------------------------------------
+Rows:    5845
+Columns: 73
+
+Missing values:
+                        Missing Values  Missing (%)
+Compressor Filter Loss            5845        100.0
+Turbine Back Pressure             5845        100.0
+
+Anomaly State distribution:
+Anomaly State
+0    1380
+1    4465
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: CW_Pump_Cavitation_85_Load.csv
+------------------------------------------------------------
+Rows:    6263
+Columns: 73
+
+Missing values:
+                        Missing Values  Missing (%)
+Compressor Filter Loss            6263        100.0
+Turbine Back Pressure             6263        100.0
+
+Anomaly State distribution:
+Anomaly State
+0    1554
+1    4709
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: Turbine_Degradation_40_Load.csv
+------------------------------------------------------------
+Rows:    6397
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    3847
+1    2550
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: Turbine_Degradation_60_Load.csv
+------------------------------------------------------------
+Rows:    4905
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    2234
+1    2671
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+------------------------------------------------------------
+FILE: Turbine_Degradation_85_Load.csv
+------------------------------------------------------------
+Rows:    5289
+Columns: 73
+
+Missing values:
+No missing values found.
+
+Anomaly State distribution:
+Anomaly State
+0    2664
+1    2625
+Name: count, dtype: int64
+
+Duplicated rows: 0
+
+
+============================================================
+COMPLETE DATASET SUMMARY
+============================================================
+
+Total observations: 89468
+Total columns:      74
+
+--- Target distribution ---
+               Observations  Percentage (%)
+Anomaly State                              
+0                     26591           29.72
+1                     62877           70.28
+
+--- Missing-value analysis ---
+                        Missing Values  Missing (%)
+Compressor Filter Loss           31192        34.86
+Turbine Back Pressure            31192        34.86
+
+--- Constant variables ---
+- Min. In-Cylinder Press. No.1
+- Min. In-Cylinder Press. No.2
+- Min. In-Cylinder Press. No.3
+- Loss with TCH LO
+- Other Loss
+
+--- Duplicate observations ---
+Completely duplicated observations: 0
+
+
+============================================================
+INITIAL DATA INSPECTION COMPLETED
+============================================================
+
+No data were modified or removed during this analysis.
+The results should be reviewed before defining the preprocessing strategy.

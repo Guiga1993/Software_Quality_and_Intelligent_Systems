@@ -1,0 +1,25 @@
+Column,Meaning
+Feature,The candidate engineering or measurement variable.
+Data_Type,"Semantic data type: Numeric, Text, Boolean, or Datetime."
+Pandas_Data_Type,"The original pandas dtype, such as float64 or int64."
+Missing_Count,Number of missing values in the feature.
+Missing_Percent,Percentage of observations with missing values.
+Unique_Count,Number of distinct non-missing values.
+Unique_Count_Percentage,"Unique_Count divided by the number of non-missing observations, multiplied by 100."
+Constant_Flag,True when the feature has exactly one unique value.
+Near_Constant_Flag,True when Dominant_Value_Percentage >= 95.00%. Threshold variable: NEAR_CONSTANT_DOMINANCE_THRESHOLD.
+Dominant_Value,Most frequently occurring non-missing value.
+Dominant_Value_Count,Number of observations containing the dominant value.
+Dominant_Value_Percentage,Percentage of non-missing observations containing the dominant value.
+Min,Minimum numeric value.
+P01,First percentile; 1% of values are below this value.
+Mean,Arithmetic average of numeric values.
+Median,Middle value after numeric sorting.
+P99,99th percentile; 99% of values are below this value.
+Max,Maximum numeric value.
+Std,"Standard deviation, describing numeric variability."
+Normal_Mean,Mean among observations with target value 0.
+Abnormal_Mean,Mean among observations with target value 1.
+Normal_Median,Median among observations with target value 0.
+Abnormal_Median,Median among observations with target value 1.
+Median_Difference_Abnormal_Minus_Normal,Abnormal median minus normal median; descriptive only.
