@@ -71,7 +71,20 @@ The application uses an exported Scikit-Learn pipeline and provides a simple web
 | `outputs/prepare_dataset/generator_health_dataset.csv` | Contains the consolidated prepared dataset used for subsequent analysis. |
 | `Marine_Engine_Fault_Data_v1/Marine_Engine_Fault_Data/variable_dictionary.csv` | Defines source variables and engineering units. |
 
-No Jupyter notebook files are currently present in the workspace.
+The available Colab-compatible notebooks are:
+
+- `notebooks/Diesel_Engine_Classifier.ipynb`
+- `notebooks/Feature_Selection_Technical_Analysis.ipynb`
+
+### Model Preprocessing
+
+The exported model pipeline uses `StandardScaler` before the SVM classifier.
+
+- `StandardScaler` is standardization using feature means and standard deviations.
+- The fitted scaler is included inside `model/diesel_engine_classifier.pkl` and is applied automatically by the pipeline.
+- Do not apply a separate scaler in the backend.
+- Do not fit or retrain the scaler during application startup or prediction requests.
+- `MinMaxScaler` or another normalization method is not part of the exported model pipeline.
 
 ## 5. Application Components
 
