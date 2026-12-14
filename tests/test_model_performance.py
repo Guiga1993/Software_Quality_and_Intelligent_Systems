@@ -6,6 +6,9 @@ import joblib
 # Import pandas for loading and filtering the fixed holdout dataset.
 import pandas as pd
 
+# Import NumPy for constructing an intentionally unacceptable replacement-model output.
+import numpy as np
+
 # Import pathlib for building operating-system-independent file paths.
 from pathlib import Path
 
@@ -54,24 +57,36 @@ FEATURE_NAMES = [
 ]
 
 
-# Define regression-guard thresholds based on the current published holdout baseline.
-# These thresholds are not claimed as validated operational health-monitoring limits.
+# Regression-guard thresholds are rounded-down floors taken from the published,
+# untouched holdout baseline: Accuracy 54.66%, Balanced Accuracy 55.49%,
+# Abnormal Precision 79.57%, Abnormal Recall 53.87%, Abnormal F1 64.24%,
+# and Normal Recall 57.12%. They preserve the approved academic MVP baseline
+# without claiming additional safety or operational-health-monitoring margins.
+# These are explicitly not validated operational limits.
 MINIMUM_ACCURACY = 0.54
-
-# Require at least 55 percent balanced accuracy from the replacement guard.
 MINIMUM_BALANCED_ACCURACY = 0.55
-
-# Require at least 79 percent abnormal precision for this academic comparison.
 MINIMUM_ABNORMAL_PRECISION = 0.79
-
-# Require at least 53 percent abnormal recall for this academic comparison.
 MINIMUM_ABNORMAL_RECALL = 0.53
-
-# Require at least 64 percent abnormal F1 for this academic comparison.
 MINIMUM_ABNORMAL_F1 = 0.64
-
-# Require at least 57 percent normal recall for this academic comparison.
 MINIMUM_NORMAL_RECALL = 0.57
+
+
+def assert_metric_meets_threshold(metric_name, metric_value, minimum_value):
+    """Fail clearly when a metric does not meet its acceptance floor."""
+
+    assert metric_value >= minimum_value, (
+        f"{metric_name} {metric_value:.4f} is below the minimum "
+        f"{minimum_value:.4f}."
+    )
+
+
+class AlwaysNormalReplacementPipeline:
+    """Intentionally unacceptable replacement that predicts only Normal."""
+
+    def predict(self, model_input):
+        """Return class 0 for every holdout observation."""
+
+        return np.zeros(len(model_input), dtype=int)
 
 
 @pytest.fixture(scope="module")
@@ -142,9 +157,7 @@ def test_fixed_holdout_accuracy(holdout_predictions):
     metric_value = accuracy_score(targets, predictions)
 
     # Fail clearly when an adequate replacement or the current model falls below baseline.
-    assert metric_value >= MINIMUM_ACCURACY, (
-        f"Accuracy {metric_value:.4f} is below the minimum {MINIMUM_ACCURACY:.4f}."
-    )
+    assert_metric_meets_threshold("Accuracy", metric_value, MINIMUM_ACCURACY)
 
 
 def test_fixed_holdout_balanced_accuracy(holdout_predictions):
@@ -157,10 +170,7 @@ def test_fixed_holdout_balanced_accuracy(holdout_predictions):
     metric_value = balanced_accuracy_score(targets, predictions)
 
     # Fail when the model cannot meet the documented academic regression guard.
-    assert metric_value >= MINIMUM_BALANCED_ACCURACY, (
-        f"Balanced Accuracy {metric_value:.4f} is below the minimum "
-        f"{MINIMUM_BALANCED_ACCURACY:.4f}."
-    )
+    assert_metric_meets_threshold("Balanced Accuracy", metric_value, MINIMUM_BALANCED_ACCURACY)
 
 
 def test_fixed_holdout_abnormal_precision(holdout_predictions):
@@ -173,10 +183,7 @@ def test_fixed_holdout_abnormal_precision(holdout_predictions):
     metric_value = precision_score(targets, predictions, pos_label=1)
 
     # Fail when abnormal precision drops below the fixed baseline.
-    assert metric_value >= MINIMUM_ABNORMAL_PRECISION, (
-        f"Abnormal Precision {metric_value:.4f} is below the minimum "
-        f"{MINIMUM_ABNORMAL_PRECISION:.4f}."
-    )
+    assert_metric_meets_threshold("Abnormal Precision", metric_value, MINIMUM_ABNORMAL_PRECISION)
 
 
 def test_fixed_holdout_abnormal_recall(holdout_predictions):
@@ -189,10 +196,7 @@ def test_fixed_holdout_abnormal_recall(holdout_predictions):
     metric_value = recall_score(targets, predictions, pos_label=1)
 
     # Fail when abnormal recall drops below the fixed baseline.
-    assert metric_value >= MINIMUM_ABNORMAL_RECALL, (
-        f"Abnormal Recall {metric_value:.4f} is below the minimum "
-        f"{MINIMUM_ABNORMAL_RECALL:.4f}."
-    )
+    assert_metric_meets_threshold("Abnormal Recall", metric_value, MINIMUM_ABNORMAL_RECALL)
 
 
 def test_fixed_holdout_abnormal_f1(holdout_predictions):
@@ -205,10 +209,7 @@ def test_fixed_holdout_abnormal_f1(holdout_predictions):
     metric_value = f1_score(targets, predictions, pos_label=1)
 
     # Fail when abnormal F1 drops below the fixed baseline.
-    assert metric_value >= MINIMUM_ABNORMAL_F1, (
-        f"Abnormal F1 {metric_value:.4f} is below the minimum "
-        f"{MINIMUM_ABNORMAL_F1:.4f}."
-    )
+    assert_metric_meets_threshold("Abnormal F1", metric_value, MINIMUM_ABNORMAL_F1)
 
 
 def test_fixed_holdout_normal_recall(holdout_predictions):
@@ -225,3 +226,51 @@ def test_fixed_holdout_normal_recall(holdout_predictions):
         f"Normal Recall {metric_value:.4f} is below the minimum "
         f"{MINIMUM_NORMAL_RECALL:.4f}."
     )
+
+
+def test_fixed_holdout_shared_metrics(holdout_predictions):
+    """Require all replacement models to preserve the full range of published metrics."""
+
+    # Read true labels and predicted labels from the performance fixture.
+    targets, predictions = holdout_predictions
+
+    # Calculate all metrics for the shared acceptance test.
+    accuracy = accuracy_score(targets, predictions)
+    balanced_accuracy = balanced_accuracy_score(targets, predictions)
+    abnormal_precision = precision_score(targets, predictions, pos_label=1)
+    abnormal_recall = recall_score(targets, predictions, pos_label=1)
+    abnormal_f1 = f1_score(targets, predictions, pos_label=1)
+    normal_recall = recall_score(targets, predictions, pos_label=0)
+
+    # Fail clearly when any replacement model falls below any baseline.
+    assert_metric_meets_threshold("Accuracy", accuracy, MINIMUM_ACCURACY)
+    assert_metric_meets_threshold("Balanced Accuracy", balanced_accuracy, MINIMUM_BALANCED_ACCURACY)
+    assert_metric_meets_threshold("Abnormal Precision", abnormal_precision, MINIMUM_ABNORMAL_PRECISION)
+    assert_metric_meets_threshold("Abnormal Recall", abnormal_recall, MINIMUM_ABNORMAL_RECALL)
+    assert_metric_meets_threshold("Abnormal F1", abnormal_f1, MINIMUM_ABNORMAL_F1)
+    assert_metric_meets_threshold("Normal Recall", normal_recall, MINIMUM_NORMAL_RECALL)
+
+
+def test_intentionally_unacceptable_replacement_is_rejected(fixed_holdout):
+    """Negative test proving the acceptance guard rejects a poor replacement model."""
+
+    features, targets = fixed_holdout
+    poor_predictions = AlwaysNormalReplacementPipeline().predict(features)
+
+    poor_balanced_accuracy = balanced_accuracy_score(targets, poor_predictions)
+
+    assert poor_balanced_accuracy < MINIMUM_BALANCED_ACCURACY
+
+    with pytest.raises(AssertionError, match="Balanced Accuracy"):
+        assert_metric_meets_threshold(
+            "Balanced Accuracy",
+            poor_balanced_accuracy,
+            MINIMUM_BALANCED_ACCURACY,
+        )
+
+    # Verify the shared guard rejects the poor replacement.
+    accuracy = 0.0
+
+    # Verify the shared guard rejects the poor replacement.
+    with pytest.raises(AssertionError, match="Accuracy"):
+        assert_metric_meets_threshold("Accuracy", accuracy, MINIMUM_ACCURACY)

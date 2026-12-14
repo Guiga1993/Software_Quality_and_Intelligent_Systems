@@ -93,7 +93,7 @@ The exported model pipeline uses `StandardScaler` before the SVM classifier.
 | Frontend | Implemented; provides ten numerical fields, units, validation, loading and error states, prediction results, and an experimental-use warning. |
 | Backend | Implemented; loads the exported pipeline, validates requests, constructs model input, and exposes prediction endpoints. |
 | Integration | Implemented; the frontend communicates with the Flask API through `/api/predict`. |
-| Automated tests | Implemented; tests cover API behavior, input validation, feature order, and label mapping. |
+| Automated tests | Implemented, including fixed-holdout model performance guards |
 
 ## 6. Application Workflow
 
@@ -116,7 +116,21 @@ All workflow steps are implemented.
 | Backend API | Implemented |
 | Frontend interface | Implemented |
 | Frontend/backend integration | Implemented |
-| Automated tests | 13 tests passed and 1 test skipped in the latest confirmed run |
+| Automated tests | Implemented, including fixed-holdout model performance guards |
+
+### Model Performance Acceptance Guard
+
+`tests/test_model_performance.py` loads the exported fitted SVM pipeline and evaluates it against the fixed holdout runs `run_01`, `run_05`, `run_10`, `run_12`, and `run_14`. It checks Accuracy, Balanced Accuracy, Abnormal Precision/Recall/F1, and Normal Recall.
+
+The thresholds are rounded-down floors based on the current published holdout baseline: 54% Accuracy, 55% Balanced Accuracy, 79% Abnormal Precision, 53% Abnormal Recall, 64% Abnormal F1, and 57% Normal Recall. These are academic regression guards intended to prevent replacement-model degradation below the approved MVP baseline; they are not validated operational health-monitoring limits.
+
+The suite also includes a negative test with an intentionally always-Normal replacement pipeline. That test verifies the acceptance logic raises an assertion and rejects the poor replacement.
+
+Run the guard from the project root with:
+
+```powershell
+python -m pytest tests/test_model_performance.py -v
+```
 
 ## 8. Important Limitations
 

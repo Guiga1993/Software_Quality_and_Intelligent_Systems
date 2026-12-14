@@ -174,8 +174,10 @@ The tests verify application behavior such as:
 - Exact feature order
 - Normal and Abnormal label mapping
 - Malformed JSON handling
+- Fixed-holdout model performance and acceptance thresholds
+- Rejection of an intentionally unacceptable replacement pipeline
 
-The tests verify software behavior. They do not change or retrain the machine-learning model.
+The tests verify software behavior and real model performance. They do not change or retrain the machine-learning model.
 
 ## 12. Common Problems
 
