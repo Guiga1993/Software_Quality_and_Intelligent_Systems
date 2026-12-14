@@ -326,9 +326,8 @@ These checks ensure that the correct dataset has been loaded before proceeding w
 
 # Public RAW GitHub URL of the prepared dataset
 DATASET_URL = (
-    "https://raw.githubusercontent.com/"
-    "Guiga1993/Software_Quality_and_Intelligent_Systems/"
-    "main/generator_health_dataset_10_features.csv"
+    "https://raw.githubusercontent.com/Guiga1993/"
+    "Software_Quality_and_Intelligent_Systems/main/data/generator_health_dataset_10_features.csv"
 )
 
 # Load the CSV file into a Pandas DataFrame
